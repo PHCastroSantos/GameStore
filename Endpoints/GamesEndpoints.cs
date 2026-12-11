@@ -1,8 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using GameStore.DTOs;
+using GameStore.Data;
 
 namespace GameStore.Endpoints
 {
@@ -54,7 +51,7 @@ group.MapGet("/{id}", (int id) =>
 .WithName(GetGameEndpointName);
 
 // POST /games
-group.MapPost("/", (CreateGameDto newGame) =>
+group.MapPost("/", (CreateGameDto newGame, GameStoreContext dbContext) =>
 {
 
     GameDto game = new (

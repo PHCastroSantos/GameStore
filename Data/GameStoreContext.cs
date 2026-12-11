@@ -15,12 +15,5 @@ namespace GameStore.Data
 
         public DbSet<Genre> Genres => Set<Genre>();
 
-        protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {
-            base.OnModelCreating(modelBuilder);
-
-            modelBuilder.Entity<Game>().HasKey(g => g.Id);
-            modelBuilder.Entity<Genre>().HasKey(g => g.Id);
-        }
     }
 }
