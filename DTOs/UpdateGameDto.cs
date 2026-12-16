@@ -1,21 +1,10 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
-namespace GameStore.DTOs
-{
-    public class UpdateGameDto(
-        [Required][StringLength(50)] string Title, 
-        [Required][StringLength(20)] string Genre, 
-        [Range(1,300)] double Price, 
-        DateOnly ReleaseDate
-        )
-{
-    public string Title {get; set;}
-    public string Genre {get; set;} 
-    public double Price {get; set;}
-    public DateOnly ReleaseDate {get; set;}
-}
 
-}
+namespace GameStore.DTOs;
+
+public record UpdateGameDto(
+    [Required][StringLength(50)] string Title,
+    [Range(1, 50)][StringLength(20)] int GenreId,
+    [Range(1, 300)] double Price,
+    DateOnly ReleaseDate
+);
